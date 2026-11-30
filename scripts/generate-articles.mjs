@@ -1,5 +1,4 @@
 import fs from "node:fs/promises";
-
 const SITE = "https://med1r.github.io/med/";
 const API_URL = process.env.SUPABASE_URL;
 const API_KEY = process.env.SUPABASE_ANON_KEY;
