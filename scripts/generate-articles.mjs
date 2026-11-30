@@ -71,8 +71,8 @@ function renderImages(images) {
   return images.map(img => {
     const url = typeof img === "string" ? img : (img?.url || img?.data);
     const rawAlt = typeof img === "object" ? (img.alt || img.description || "") : "";
-    const alt = /\\.(png|jpe?g|gif|webp|svg)$/i.test(rawAlt) ? "" : rawAlt;
-    if (!url || !/^https?:\\/\\//i.test(url)) return "";
+    const alt = /\.(png|jpe?g|gif|webp|svg)$/i.test(rawAlt) ? "" : rawAlt;
+    if (!url || !/^https?:\/\//i.test(url)) return "";
     return `<figure class="article-figure"><img src="${esc(url)}" alt="${esc(alt || "Medical illustration")}" loading="lazy"></figure>`;
   }).join("");
 }
