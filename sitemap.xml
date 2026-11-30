@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://med1r.github.io/med/</loc>
-  </url>
+  <url><loc>https://med1r.github.io/med/</loc></url>
+  <url><loc>https://med1r.github.io/med/articles/robotics-transforming-medical-rehabilitation.html</loc></url>
+  <url><loc>https://med1r.github.io/med/articles/hydrogen-inside-us-how-one-of-the-simplest-elements-helped-make-mri-po.html</loc></url>
+  <url><loc>https://med1r.github.io/med/articles/robotics-transforming-medical-rehabilitation-86eee939.html</loc></url>
+  <url><loc>https://med1r.github.io/med/articles/hydrogen-breath-tests-how-your-breath-reveals-digestive-problems.html</loc></url>
+  <url><loc>https://med1r.github.io/med/articles/medica-2026-in-d-sseldorf.html</loc></url>
 </urlset>
