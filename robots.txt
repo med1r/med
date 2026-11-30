@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://med1r.github.io/med/sitemap.xml
