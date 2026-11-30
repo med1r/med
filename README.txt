@@ -18,3 +18,5 @@ SECURITY
 NOTE
 - Previously saved articles in the old browser-only localStorage are not automatically migrated. Re-publish them after cloud setup if you need them in the shared archive.
 - This starter version supports publishing and public reading. Editing/deleting existing articles is not yet added to the editor.
+
+https://med1r.github.io/med/
