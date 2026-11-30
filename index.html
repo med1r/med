@@ -65,18 +65,29 @@ footer{background:#060a13;color:#94a3b8;text-align:center;padding:24px;margin-to
   <meta name="google-site-verification"
     content="GPbU175cgnXvNg5-BiN-zsOIGED0JQuXDYdqf0PR4Wo" />
   <meta name="msvalidate.01"content="773B6EE64FA9308E54B1E370082DC15F"/>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "EI+ — Medical Robotics & Healthcare Innovation",
-  "url": "https://github.io",
-  "author": {
-    "@type": "Person",
-    "sameAs": "https://orcid.org"
-  }
-}
+  <script type="application/ld+json" id="schema-ei"></script>
+<script>
+  (function() {
+    var siteUrl = "https://" + "med1r" + ".github.io/med/";
+    var link = document.createElement("link");
+    link.rel = "canonical";
+    link.href = siteUrl;
+    document.head.appendChild(link);
+
+    var schemaData = {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "EI+ — Medical Robotics & Healthcare Innovation",
+      "url": siteUrl,
+      "author": {
+        "@type": "Person",
+        "sameAs": "https://orcid.org"
+      }
+    };
+    document.getElementById("schema-ei").textContent = JSON.stringify(schemaData);
+  })();
 </script>
+
 
 </head>
   <meta name="msvalidate.01"content="773B6EE64FA9308E54B1E370082DC15F"/>
