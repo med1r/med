@@ -36,6 +36,8 @@ function safeRichHtml(input) {
   // Allow the same basic editorial formatting used by the EI+ editor.
   const allowed = new Set(["p","br","strong","b","em","i","u","h1","h2","h3","ul","ol","li","blockquote","a","span","font","div"]);
   let html = String(input || "");
+  // Remove raw storage-file links that appear as technical UUID filenames beside images.
+  html = html.replace(/<a\b[^>]*href\s*=\s*(["'])[^"']+\.(?:png|jpe?g|gif|webp|svg)(?:\?[^"']*)?\1[^>]*>\s*[\w-]{8,}\.(?:png|jpe?g|gif|webp|svg)\s*<\/a>/gi, "");
   html = html.replace(/<(script|style|iframe|object|embed|form)[\s\S]*?<\/\1\s*>/gi, "");
   html = html.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
   html = html.replace(/\s+(srcdoc|formaction)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
@@ -68,9 +70,10 @@ function renderImages(images) {
   if (!Array.isArray(images)) return "";
   return images.map(img => {
     const url = typeof img === "string" ? img : (img?.url || img?.data);
-    const alt = typeof img === "object" ? (img.name || "") : "";
-    if (!url || !/^https?:\/\//i.test(url)) return "";
-    return `<figure><img src="${esc(url)}" alt="${esc(alt)}" loading="lazy"><figcaption>${esc(alt)}</figcaption></figure>`;
+    const rawAlt = typeof img === "object" ? (img.alt || img.description || "") : "";
+    const alt = /\\.(png|jpe?g|gif|webp|svg)$/i.test(rawAlt) ? "" : rawAlt;
+    if (!url || !/^https?:\\/\\//i.test(url)) return "";
+    return `<figure class="article-figure"><img src="${esc(url)}" alt="${esc(alt || "Medical illustration")}" loading="lazy"></figure>`;
   }).join("");
 }
 function renderVideos(videos) {
@@ -109,7 +112,7 @@ header,main,footer{max-width:900px;margin:auto;padding:22px}header{border-bottom
 .brand{font-weight:800;letter-spacing:2px;color:var(--accent);text-decoration:none;font-size:22px}
 main{padding-top:36px;padding-bottom:60px}.meta{color:var(--muted);font-size:14px}h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0 18px}
 .summary{font-size:19px;color:#c5d5e8;margin-bottom:26px}.article-content{font-size:17px}.article-content img,figure img{max-width:100%;height:auto;border-radius:12px}.article-content a,a{color:var(--accent)}
-figure{margin:26px 0}figcaption{font-size:13px;color:var(--muted)}.share{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+figure{margin:26px auto}.article-figure{max-width:780px;text-align:center}.article-content img,.article-figure img{display:block;width:auto;max-width:100%;max-height:620px;height:auto;object-fit:contain;margin:24px auto;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.18)}.article-content figure{max-width:780px}.share{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
 button,.back{border:1px solid #36506d;background:#172b43;color:white;padding:11px 16px;border-radius:8px;cursor:pointer;text-decoration:none;font-weight:600}
 button:hover,.back:hover{background:#23415f}.video{position:relative;aspect-ratio:16/9;margin:24px 0}.video iframe{position:absolute;width:100%;height:100%;border:0;border-radius:12px}
 footer{border-top:1px solid #26384e;color:var(--muted);font-size:13px}
