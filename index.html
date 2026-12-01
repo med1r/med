@@ -81,6 +81,37 @@ footer{background:#060a13;color:#94a3b8;text-align:center;padding:24px;margin-to
 .share-btn.facebook{background:#1877f2;color:#fff;border-color:#1877f2}
 .share-btn:hover{filter:brightness(.96)}
 
+
+/* EI+ Medical Periodic Table — isolated styles */
+.ei-periodic-section{margin-top:30px;padding:22px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.ei-periodic-section h2{margin:0 0 8px;font-size:24px}
+.ei-periodic-intro{color:var(--muted);margin:0 0 16px}
+.ei-periodic-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px auto 18px}
+.ei-periodic-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;background:var(--alt);padding:5px 8px;border-radius:6px;border:1px solid var(--border);color:var(--text)}
+.ei-periodic-legend-color{width:11px;height:11px;border-radius:3px}
+.ei-periodic-scroll{width:100%;overflow-x:auto;padding:8px 0 18px}
+.ei-periodic-grid{display:grid;grid-template-columns:repeat(18,minmax(62px,1fr));grid-template-rows:repeat(9,auto);gap:4px;min-width:1180px}
+.ei-el-card{border:1.5px solid var(--border);border-radius:7px;padding:5px 3px;display:flex;flex-direction:column;justify-content:space-between;min-height:72px;background:var(--alt);color:var(--text);cursor:pointer;transition:transform .15s,box-shadow .15s;user-select:none}
+.ei-el-card:hover,.ei-el-card:focus{transform:translateY(-3px);z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.2);outline:2px solid var(--primary)}
+.ei-el-top{display:flex;justify-content:space-between;gap:2px;font-size:9px;opacity:.8}
+.ei-el-symbol{font-size:19px;font-weight:800;text-align:center;line-height:1.1;margin:2px 0}
+.ei-el-name{font-size:9px;text-align:center;line-height:1.1;overflow-wrap:anywhere}
+.ei-el-placeholder{border:1px dashed var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;color:var(--muted);min-height:72px;background:var(--alt)}
+.ei-cat-nonmetal{border-color:#38bdf8}.ei-cat-noble{border-color:#c084fc}.ei-cat-alkali{border-color:#f87171}.ei-cat-alkaline{border-color:#fb923c}.ei-cat-metalloid{border-color:#2dd4bf}.ei-cat-halogen{border-color:#facc15}.ei-cat-transition{border-color:#60a5fa}.ei-cat-post-trans{border-color:#4ade80}.ei-cat-lanthanide{border-color:#f472b6}.ei-cat-actinide{border-color:#fb7185}
+.ei-element-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(2,6,23,.78);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:18px}
+.ei-element-modal.active{display:flex}
+.ei-element-dialog{width:min(520px,100%);max-height:85vh;overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ei-element-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ei-element-symbolbox{width:66px;height:66px;border:2px solid var(--primary);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.ei-element-symbolbox small{font-size:11px}.ei-element-symbolbox strong{font-size:27px}
+.ei-element-head h3{font-size:22px}.ei-element-head p{font-size:13px;color:var(--muted)}
+.ei-element-articles{margin-top:18px}.ei-element-articles h4{margin-bottom:10px}
+.ei-element-article{padding:12px 0;border-top:1px solid var(--border)}
+.ei-element-article a{color:var(--primary);font-weight:700;text-decoration:none}.ei-element-article a:hover{text-decoration:underline}
+.ei-element-article p{font-size:13px;color:var(--muted);margin-top:4px}
+.ei-element-close{float:right;border:0;background:var(--alt);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer}
+@media(max-width:650px){.ei-periodic-section{padding:14px}.ei-periodic-section h2{font-size:20px}}
+
 </style>
   <meta name="google-site-verification"
     content="GPbU175cgnXvNg5-BiN-zsOIGED0JQuXDYdqf0PR4Wo" />
@@ -216,7 +247,7 @@ t4:'<h1>Brain-Computer Interfaces (BCI)</h1><p>Articles in this topic will appea
 t5:'<h1>Portable Ultrasound Scanners</h1><p>Articles in this topic will appear here.</p>',
 t6:'<h1>Cold Plasma & Hypoxic Therapy</h1><p>Articles in this topic will appear here.</p>',
 t7:'<h1>Actuators, Gears & Force Sensors</h1><p>Articles in this topic will appear here.</p>',
-t8:'<h1>Amorphous Metals, Nitinol & Micro-CNC</h1><p>Articles in this topic will appear here.</p>',
+t8:'<h1>Materials &amp; Chemical Elements in Medicine</h1><p>Explore the elements used in medical imaging, diagnostics, biomaterials and healthcare technologies. Select an element to discover related EI+ articles.</p><section class="ei-periodic-section"><h2>Interactive Periodic Table</h2><p class="ei-periodic-intro">Select any element to see its properties and matching medical publications from the EI+ article archive.</p><div id="eiPeriodicLegend" class="ei-periodic-legend"></div><div class="ei-periodic-scroll"><div id="eiPeriodicGrid" class="ei-periodic-grid"></div></div></section><div id="eiElementModal" class="ei-element-modal" role="dialog" aria-modal="true" aria-labelledby="eiElementTitle"><div class="ei-element-dialog"><button class="ei-element-close" type="button" onclick="closeEIElementModal()">Close ✕</button><div id="eiElementDetails"></div></div></div>',
 t9:'<h1>Physical Activity, Fitness & Resilience</h1><p>Articles in this topic will appear here.</p>',
 };
 
@@ -306,7 +337,193 @@ function openCustomArticle(id){const article=customArticles.find(item=>item.id==
 function showTab(tab){lastTab=tab;document.getElementById('homeView').classList.toggle('hidden',tab!=='home');document.getElementById('blogView').classList.toggle('hidden',tab!=='blog');document.getElementById('articleView').classList.add('hidden');document.getElementById('navHome').classList.toggle('active',tab==='home');document.getElementById('navBlog').classList.toggle('active',tab==='blog');window.scrollTo(0,0)}
 function articleTopicKey(category){const c=String(category||'').toLowerCase();if(c.includes('robot')||c.includes('ai in healthcare')||c.includes('care assistant'))return 't1';if(c.includes('rehab')||c.includes('exoskeleton')||c.includes('therapy'))return 't2';if(c.includes('surgical')||c.includes('microrobot')||c.includes('surgery'))return 't3';if(c.includes('brain')||c.includes('bci')||c.includes('neuro'))return 't4';if(c.includes('ultrasound')||c.includes('diagnostic'))return 't5';if(c.includes('plasma')||c.includes('hypoxic')||c.includes('wound'))return 't6';if(c.includes('actuator')||c.includes('gear')||c.includes('sensor')||c.includes('drive'))return 't7';if(c.includes('amorphous')||c.includes('nitinol')||c.includes('material')||c.includes('micro-cnc'))return 't8';if(c.includes('physical activity')||c.includes('fitness')||c.includes('resilience')||c.includes('movement')||c.includes('sport'))return 't9';if(c.includes('research')||c.includes('science'))return 't8';if(c.includes('medical innovation')||c.includes('news')||c.includes('interview'))return 't1';return ''}
 function renderTopicArticles(topicKey){const matches=customArticles.filter(a=>articleTopicKey(a.category)===topicKey);if(!matches.length)return '';return '<section style="margin-top:28px"><h2 style="margin-bottom:14px">Published articles in this topic</h2>'+matches.map(a=>'<article class="blog-post"><div class="blog-meta">'+escapeHTML(a.dateLabel)+' • '+escapeHTML(a.category)+'</div><h2>'+escapeHTML(a.title)+'</h2><p style="color:var(--muted);margin:8px 0 14px">'+escapeHTML(a.summary)+'</p>'+renderFeedVideoEmbeds(a.videoUrls)+renderReactionBar(a.id)+'<button class="btn" type="button" onclick="openCustomArticle(\''+escapeHTML(a.id)+'\')">Read Full Post →</button></article>').join('')+'</section>'}
-function openItem(k,from){if(!db[k])return;lastTab=from;document.getElementById('tBody').innerHTML=db[k]+renderTopicArticles(k);document.getElementById('homeView').classList.add('hidden');document.getElementById('blogView').classList.add('hidden');document.getElementById('articleView').classList.remove('hidden');document.getElementById('backBtn').textContent=from==='blog'?'← Back to All Articles':'← Back to Topics';window.location.hash=k;window.scrollTo(0,0)}
+
+/* EI+ Medical Periodic Table */
+const eiElementCategories = {
+    nonmetal:     { label: "Reactive Nonmetals", color: "#38bdf8" },
+    noble:        { label: "Noble Gases", color: "#c084fc" },
+    alkali:       { label: "Alkali Metals", color: "#f87171" },
+    alkaline:     { label: "Alkaline Earth Metals", color: "#fb923c" },
+    metalloid:    { label: "Metalloids", color: "#2dd4bf" },
+    halogen:      { label: "Halogens", color: "#facc15" },
+    transition:   { label: "Transition Metals", color: "#60a5fa" },
+    "post-trans": { label: "Post-transition Metals", color: "#4ade80" },
+    lanthanide:   { label: "Lanthanides", color: "#f472b6" },
+    actinide:     { label: "Actinides", color: "#fb7185" }
+};
+const eiElements = [
+    [1, "H", "Hydrogen", "1.008", "nonmetal", 1, 1],
+    [2, "He", "Helium", "4.0026", "noble", 18, 1],
+    [3, "Li", "Lithium", "6.94", "alkali", 1, 2],
+    [4, "Be", "Beryllium", "9.0122", "alkaline", 2, 2],
+    [5, "B", "Boron", "10.81", "metalloid", 13, 2],
+    [6, "C", "Carbon", "12.011", "nonmetal", 14, 2],
+    [7, "N", "Nitrogen", "14.007", "nonmetal", 15, 2],
+    [8, "O", "Oxygen", "15.999", "nonmetal", 16, 2],
+    [9, "F", "Fluorine", "18.998", "halogen", 17, 2],
+    [10, "Ne", "Neon", "20.180", "noble", 18, 2],
+    [11, "Na", "Sodium", "22.990", "alkali", 1, 3],
+    [12, "Mg", "Magnesium", "24.305", "alkaline", 2, 3],
+    [13, "Al", "Aluminium", "26.982", "post-trans", 13, 3],
+    [14, "Si", "Silicon", "28.085", "metalloid", 14, 3],
+    [15, "P", "Phosphorus", "30.974", "nonmetal", 15, 3],
+    [16, "S", "Sulfur", "32.06", "nonmetal", 16, 3],
+    [17, "Cl", "Chlorine", "35.45", "halogen", 17, 3],
+    [18, "Ar", "Argon", "39.948", "noble", 18, 3],
+    [19, "K", "Potassium", "39.098", "alkali", 1, 4],
+    [20, "Ca", "Calcium", "40.078", "alkaline", 2, 4],
+    [21, "Sc", "Scandium", "44.956", "transition", 3, 4],
+    [22, "Ti", "Titanium", "47.867", "transition", 4, 4],
+    [23, "V", "Vanadium", "50.942", "transition", 5, 4],
+    [24, "Cr", "Chromium", "51.996", "transition", 6, 4],
+    [25, "Mn", "Manganese", "54.938", "transition", 7, 4],
+    [26, "Fe", "Iron", "55.845", "transition", 8, 4],
+    [27, "Co", "Cobalt", "58.933", "transition", 9, 4],
+    [28, "Ni", "Nickel", "58.693", "transition", 10, 4],
+    [29, "Cu", "Copper", "63.546", "transition", 11, 4],
+    [30, "Zn", "Zinc", "65.38", "transition", 12, 4],
+    [31, "Ga", "Gallium", "69.723", "post-trans", 13, 4],
+    [32, "Ge", "Germanium", "72.630", "metalloid", 14, 4],
+    [33, "As", "Arsenic", "74.922", "metalloid", 15, 4],
+    [34, "Se", "Selenium", "78.971", "nonmetal", 16, 4],
+    [35, "Br", "Bromine", "79.904", "halogen", 17, 4],
+    [36, "Kr", "Krypton", "83.798", "noble", 18, 4],
+    [37, "Rb", "Rubidium", "85.468", "alkali", 1, 5],
+    [38, "Sr", "Strontium", "87.62", "alkaline", 2, 5],
+    [39, "Y", "Yttrium", "88.906", "transition", 3, 5],
+    [40, "Zr", "Zirconium", "91.224", "transition", 4, 5],
+    [41, "Nb", "Niobium", "92.906", "transition", 5, 5],
+    [42, "Mo", "Molybdenum", "95.95", "transition", 6, 5],
+    [43, "Tc", "Technetium", "(98)", "transition", 7, 5],
+    [44, "Ru", "Ruthenium", "101.07", "transition", 8, 5],
+    [45, "Rh", "Rhodium", "102.91", "transition", 9, 5],
+    [46, "Pd", "Palladium", "106.42", "transition", 10, 5],
+    [47, "Ag", "Silver", "107.87", "transition", 11, 5],
+    [48, "Cd", "Cadmium", "112.41", "transition", 12, 5],
+    [49, "In", "Indium", "114.82", "post-trans", 13, 5],
+    [50, "Sn", "Tin", "118.71", "post-trans", 14, 5],
+    [51, "Sb", "Antimony", "121.76", "metalloid", 15, 5],
+    [52, "Te", "Tellurium", "127.60", "metalloid", 16, 5],
+    [53, "I", "Iodine", "126.90", "halogen", 17, 5],
+    [54, "Xe", "Xenon", "131.29", "noble", 18, 5],
+    [55, "Cs", "Caesium", "132.91", "alkali", 1, 6],
+    [56, "Ba", "Barium", "137.33", "alkaline", 2, 6],
+    [57, "La", "Lanthanum", "138.91", "lanthanide", 4, 8],
+    [58, "Ce", "Cerium", "140.12", "lanthanide", 5, 8],
+    [59, "Pr", "Praseodymium", "140.91", "lanthanide", 6, 8],
+    [60, "Nd", "Neodymium", "144.24", "lanthanide", 7, 8],
+    [61, "Pm", "Promethium", "(145)", "lanthanide", 8, 8],
+    [62, "Sm", "Samarium", "150.36", "lanthanide", 9, 8],
+    [63, "Eu", "Europium", "151.96", "lanthanide", 10, 8],
+    [64, "Gd", "Gadolinium", "157.25", "lanthanide", 11, 8],
+    [65, "Tb", "Terbium", "158.93", "lanthanide", 12, 8],
+    [66, "Dy", "Dysprosium", "162.50", "lanthanide", 13, 8],
+    [67, "Ho", "Holmium", "164.93", "lanthanide", 14, 8],
+    [68, "Er", "Erbium", "167.26", "lanthanide", 15, 8],
+    [69, "Tm", "Thulium", "168.93", "lanthanide", 16, 8],
+    [70, "Yb", "Ytterbium", "173.05", "lanthanide", 17, 8],
+    [71, "Lu", "Lutetium", "174.97", "lanthanide", 18, 8],
+    [72, "Hf", "Hafnium", "178.49", "transition", 4, 6],
+    [73, "Ta", "Tantalum", "180.95", "transition", 5, 6],
+    [74, "W", "Tungsten", "183.84", "transition", 6, 6],
+    [75, "Re", "Rhenium", "186.21", "transition", 7, 6],
+    [76, "Os", "Osmium", "190.23", "transition", 8, 6],
+    [77, "Ir", "Iridium", "192.22", "transition", 9, 6],
+    [78, "Pt", "Platinum", "195.08", "transition", 10, 6],
+    [79, "Au", "Gold", "196.97", "transition", 11, 6],
+    [80, "Hg", "Mercury", "200.59", "transition", 12, 6],
+    [81, "Tl", "Thallium", "204.38", "post-trans", 13, 6],
+    [82, "Pb", "Lead", "207.2", "post-trans", 14, 6],
+    [83, "Bi", "Bismuth", "208.98", "post-trans", 15, 6],
+    [84, "Po", "Polonium", "(209)", "metalloid", 16, 6],
+    [85, "At", "Astatine", "(210)", "halogen", 17, 6],
+    [86, "Rn", "Radon", "(222)", "noble", 18, 6],
+    [87, "Fr", "Francium", "(223)", "alkali", 1, 7],
+    [88, "Ra", "Radium", "(226)", "alkaline", 2, 7],
+    [89, "Ac", "Actinium", "(227)", "actinide", 4, 9],
+    [90, "Th", "Thorium", "232.04", "actinide", 5, 9],
+    [91, "Pa", "Protactinium", "231.04", "actinide", 6, 9],
+    [92, "U", "Uranium", "238.03", "actinide", 7, 9],
+    [93, "Np", "Neptunium", "(237)", "actinide", 8, 9],
+    [94, "Pu", "Plutonium", "(244)", "actinide", 9, 9],
+    [95, "Am", "Americium", "(243)", "actinide", 10, 9],
+    [96, "Cm", "Curium", "(247)", "actinide", 11, 9],
+    [97, "Bk", "Berkelium", "(247)", "actinide", 12, 9],
+    [98, "Cf", "Californium", "(251)", "actinide", 13, 9],
+    [99, "Es", "Einsteinium", "(252)", "actinide", 14, 9],
+    [100, "Fm", "Fermium", "(257)", "actinide", 15, 9],
+    [101, "Md", "Mendelevium", "(258)", "actinide", 16, 9],
+    [102, "No", "Nobelium", "(259)", "actinide", 17, 9],
+    [103, "Lr", "Lawrencium", "(266)", "actinide", 18, 9],
+    [104, "Rf", "Rutherfordium", "(267)", "transition", 4, 7],
+    [105, "Db", "Dubnium", "(268)", "transition", 5, 7],
+    [106, "Sg", "Seaborgium", "(269)", "transition", 6, 7],
+    [107, "Bh", "Bohrium", "(270)", "transition", 7, 7],
+    [108, "Hs", "Hassium", "(277)", "transition", 8, 7],
+    [109, "Mt", "Meitnerium", "(278)", "transition", 9, 7],
+    [110, "Ds", "Darmstadtium", "(281)", "transition", 10, 7],
+    [111, "Rg", "Roentgenium", "(282)", "transition", 11, 7],
+    [112, "Cn", "Copernicium", "(285)", "transition", 12, 7],
+    [113, "Nh", "Nihonium", "(286)", "post-trans", 13, 7],
+    [114, "Fl", "Flerovium", "(289)", "post-trans", 14, 7],
+    [115, "Mc", "Moscovium", "(290)", "post-trans", 15, 7],
+    [116, "Lv", "Livermorium", "(293)", "post-trans", 16, 7],
+    [117, "Ts", "Tennessine", "(294)", "halogen", 17, 7],
+    [118, "Og", "Oganesson", "(294)", "noble", 18, 7]
+];
+
+function renderEIPeriodicTable(){
+  const grid=document.getElementById('eiPeriodicGrid');
+  const legend=document.getElementById('eiPeriodicLegend');
+  if(!grid||grid.dataset.ready==='1')return;
+  grid.dataset.ready='1';
+  Object.entries(eiElementCategories).forEach(([key,cat])=>{
+    const item=document.createElement('span');
+    item.className='ei-periodic-legend-item';
+    item.innerHTML='<span class="ei-periodic-legend-color" style="background:'+cat.color+'"></span>'+cat.label;
+    legend.appendChild(item);
+  });
+  [{text:'57–71<br>Lanthanides',col:3,row:6},{text:'89–103<br>Actinides',col:3,row:7}].forEach(p=>{
+    const d=document.createElement('div');d.className='ei-el-placeholder';
+    d.style.gridColumn=p.col;d.style.gridRow=p.row;d.innerHTML=p.text;grid.appendChild(d);
+  });
+  eiElements.forEach(([num,sym,name,mass,cat,col,row])=>{
+    const card=document.createElement('button');
+    card.type='button';card.className='ei-el-card ei-cat-'+cat;
+    card.style.gridColumn=col;card.style.gridRow=row;
+    card.setAttribute('aria-label','Explore '+name+' medical articles');
+    card.innerHTML='<span class="ei-el-top"><span>'+num+'</span><span>'+mass+'</span></span><span class="ei-el-symbol">'+sym+'</span><span class="ei-el-name">'+name+'</span>';
+    card.addEventListener('click',()=>openEIElement(num,sym,name,mass,cat,col,row));
+    grid.appendChild(card);
+  });
+}
+function closeEIElementModal(){
+  const modal=document.getElementById('eiElementModal');
+  if(modal)modal.classList.remove('active');
+}
+function openEIElement(num,sym,name,mass,cat,col,row){
+  const modal=document.getElementById('eiElementModal');
+  const details=document.getElementById('eiElementDetails');
+  if(!modal||!details)return;
+  const catInfo=eiElementCategories[cat]||{label:'Chemical element',color:'var(--primary)'};
+  const escapedName=name.toLowerCase();
+  const matches=(customArticles||[]).filter(a=>{
+    const hay=[a.title,a.summary,a.content].join(' ').toLowerCase();
+    return hay.includes(escapedName);
+  }).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+  const articlesHtml=matches.length
+    ?matches.map(a=>'<article class="ei-element-article"><a href="'+escapeHTML(articlePageUrl(a))+'">'+escapeHTML(a.title)+'</a><p>'+escapeHTML(a.summary||'Medical article related to '+name+'.')+'</p></article>').join('')
+    :'<p style="color:var(--muted)">No published EI+ articles about '+escapeHTML(name)+' yet. New matching articles will appear here after they are published and loaded into the archive.</p>';
+  details.innerHTML='<div class="ei-element-head"><div class="ei-element-symbolbox" style="border-color:'+catInfo.color+'"><small>'+num+'</small><strong>'+sym+'</strong></div><div><h3 id="eiElementTitle">'+escapeHTML(name)+'</h3><p>'+escapeHTML(catInfo.label)+' · Atomic mass: '+escapeHTML(mass)+' u</p></div></div><div class="ei-element-articles"><h4>Medical articles about '+escapeHTML(name)+'</h4>'+articlesHtml+'</div>';
+  modal.classList.add('active');
+}
+document.addEventListener('click',e=>{
+  const modal=document.getElementById('eiElementModal');
+  if(modal&&e.target===modal)closeEIElementModal();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEIElementModal()});
+
+function openItem(k,from){if(!db[k])return;lastTab=from;document.getElementById('tBody').innerHTML=db[k]+renderTopicArticles(k);if(k==='t8')renderEIPeriodicTable();document.getElementById('homeView').classList.add('hidden');document.getElementById('blogView').classList.add('hidden');document.getElementById('articleView').classList.remove('hidden');document.getElementById('backBtn').textContent=from==='blog'?'← Back to All Articles':'← Back to Topics';window.location.hash=k;window.scrollTo(0,0)}
 function goBack(){history.pushState('',document.title,window.location.pathname+window.location.search);showTab(lastTab)}
 function theme(){const h=document.documentElement,b=document.getElementById('tBtn');if(h.getAttribute('data-theme')==='dark'){h.removeAttribute('data-theme');b.textContent='🌙 Dark'}else{h.setAttribute('data-theme','dark');b.textContent='☀️ Light'}}
 function find(){const q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.card').forEach(x=>x.classList.toggle('hidden',!x.innerText.toLowerCase().includes(q)))}
