@@ -532,5 +532,8 @@ function toggleSort(){newestFirst=!newestFirst;document.getElementById('sortBtn'
 const reactionObserver=new MutationObserver(()=>{document.querySelectorAll('[data-reaction-article]:not([data-reaction-ready])').forEach(bar=>{bar.dataset.reactionReady='1';loadReactionBar(bar.dataset.reactionArticle)})});document.addEventListener('DOMContentLoaded',()=>reactionObserver.observe(document.body,{childList:true,subtree:true}));
 window.addEventListener('DOMContentLoaded',async()=>{const visualEditor=document.getElementById('articleContentVisual');if(visualEditor){visualEditor.addEventListener('input',syncRichEditor);setRichEditor('')}renderCustomArticles();sortBlog();updateCloudAccess();const {data:{session}}=await supabaseClient.auth.getSession();currentUser=session?.user||null;await refreshAdminAccess();supabaseClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;setTimeout(()=>refreshAdminAccess(),0)});await loadCloudArticles();const hash=window.location.hash.slice(1);if(hash.startsWith('article-')){const id=decodeURIComponent(hash.slice(8));openCustomArticle(id)}else if(hash&&db[hash])openItem(hash,'home')});
 </script>
+  <!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a60b6c9516d4e75882b8ca93fa56e1e"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
